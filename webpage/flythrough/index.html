@@ -652,8 +652,11 @@ function updateStat() {
 
 // ---------------------------------------------------------------- view and sorting
 let vw = 1, vh = 1, focal = 1, ppx = 0, ppy = 0, resScale = 1, testCam = null;
+// a still view is redrawn at the full pixel density of the screen (up to 2.5x), a moving one at the adaptive density
+let sharp = false, moveRef = null, lastMove = 0;
 function resize() {
-  const dpr = TEST ? 1 : Math.min(window.devicePixelRatio || 1, TOUCH ? 1.5 : 1.75) * resScale;
+  const dpr = TEST ? 1 : sharp ? Math.min(window.devicePixelRatio || 1, 2.5)
+    : Math.min(window.devicePixelRatio || 1, TOUCH ? 1.5 : 1.75) * resScale;
   const w = Math.max(1, Math.round((testCam ? testCam.W : canvas.clientWidth * dpr))), h = Math.max(1, Math.round((testCam ? testCam.H : canvas.clientHeight * dpr)));
   if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; needSort = true; }
   vw = w; vh = h;
@@ -883,8 +886,13 @@ function step(now) {
   fade += ((cleanMode ? smooth01(0.6, 1.4, recordedMismatch()) : 0) - fade) * (1 - Math.exp(-dt / 0.35));
   if (!tour.on) { $('edge').style.opacity = (0.85 * edgeLevel).toFixed(3); $('edgeMsg').style.opacity = edgeLevel > 0.15 ? '1' : '0'; }
   else { $('edge').style.opacity = '0'; $('edgeMsg').style.opacity = '0'; }
-  // adaptive resolution on slow devices
-  if (!TEST && now > 4000) {
+  const mv = [cam.pos[0], cam.pos[1], cam.pos[2], cam.yaw, cam.pitch];
+  if (!moveRef || tour.on || mv.some((x, k) => Math.abs(x - moveRef[k]) > 1e-4)) lastMove = now;
+  moveRef = mv;
+  const wasSharp = sharp; sharp = now - lastMove > 350;
+  if (wasSharp && !sharp) frameMs = 26;
+  // adaptive resolution on slow devices (not measured on the sharp frames of a still view)
+  if (!TEST && now > 4000 && !sharp && !wasSharp) {
     if (frameMs > 42 && resScale > 0.55) { resScale *= 0.9; frameMs = 30; }
     else if (frameMs < 18 && resScale < 1) { resScale = Math.min(1, resScale * 1.05); frameMs = 26; }
   }
