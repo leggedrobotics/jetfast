@@ -1,4 +1,4 @@
-# JetFast: Online LiDAR–RGB Gaussian Mapping for Mobile Robotics
+# JetFast: Online LiDAR–RGB Gaussian Mapping for Outdoor Robotics
 
 Turcan Tuna<sup>1,\*</sup>, Elliot Irving<sup>1,\*</sup>, Maximum Wilder-Smith<sup>1</sup>, Vaishakh Patil<sup>1</sup>, Luca Carlone<sup>2</sup>, Marco Hutter<sup>1</sup>, Lukas Rosenberger Schmid<sup>2,3,†</sup>, Cesar Cadena<sup>1,†</sup>
 
@@ -7,9 +7,7 @@ Turcan Tuna<sup>1,\*</sup>, Elliot Irving<sup>1,\*</sup>, Maximum Wilder-Smith<s
 
 **[Project page](https://leggedrobotics.github.io/jetfast/)** | **[Poster](poster/jetfast_poster_A3.pdf)** | Paper and code: coming soon
 
-![JetFast compared with Gaussian-LIC2, GS-LIVM, and GS-LIVO on a recording from a wheeled-legged quadruped](assets/teaser.png)
-
-*A held-out view of the Pallets recording (Odin1 on a Unitree B2-W). Top: renders and their LPIPS. Middle: rendered depth and its L1 error. Bottom: values over the whole recording, for JetFast on an RTX 3090 and onboard a Jetson AGX Orin, and for the baselines on the RTX 3090.*
+![JetFast at a glance: from LiDAR returns and images to Gaussians, photorealistic renders, and metric depth. Up to 7 times less time, 9 times less memory, and 13 times lower depth error than the strongest baseline, in real time on a desktop GPU and a Jetson AGX Orin](assets/graphical_abstract.jpg)
 
 ## Overview
 
@@ -26,6 +24,10 @@ JetFast was evaluated on 14 sequences, nearly an hour of recordings from six dat
 
 - **Onboard.** On a Jetson AGX Orin, JetFast processes all 14 sequences without queuing measurements, whereas GS-LIVO falls behind on 10. A lighter profile does the same and leaves a third to half of the GPU free.
 - **Against Gaussian-LIC2** on an RTX 3090, JetFast achieves on-par or better visual quality, the best perceptual similarity (LPIPS) on every sequence, and up to 13-fold lower depth error. It runs in real time, whereas Gaussian-LIC2 needs up to 7 times the data duration, 4.5 to 9 times the memory, and up to 8 times as many Gaussians.
+
+![JetFast compared with Gaussian-LIC2, GS-LIVM, and GS-LIVO on a recording from a wheeled-legged quadruped](assets/teaser.png)
+
+*A held-out view of the Pallets recording (Odin1 on a Unitree B2-W). Top: renders and their LPIPS. Middle: rendered depth and its L1 error. Bottom: values over the whole recording, for JetFast on an RTX 3090 and onboard a Jetson AGX Orin, and for the baselines on the RTX 3090.*
 
 The project page shows every result, side-by-side renders of all 14 evaluations, and the robot deployments.
 
@@ -131,7 +133,7 @@ A3 poster: [PDF](poster/jetfast_poster_A3.pdf).
 
 ```bibtex
 @misc{tuna2026jetfast,
-  title  = {{JetFast}: Online {LiDAR}--{RGB} {Gaussian} Mapping for Mobile Robotics},
+  title  = {{JetFast}: Online {LiDAR}--{RGB} {Gaussian} Mapping for Outdoor Robotics},
   author = {Tuna, Turcan and Irving, Elliot and Wilder-Smith, Maximum and Patil, Vaishakh and
             Carlone, Luca and Hutter, Marco and Schmid, Lukas Rosenberger and Cadena, Cesar},
   year   = {2026}
