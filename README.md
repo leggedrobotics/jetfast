@@ -5,9 +5,9 @@ Turcan Tuna<sup>1,\*</sup>, Elliot Irving<sup>1,\*</sup>, Maximum Wilder-Smith<s
 <sup>1</sup> Robotic Systems Lab, ETH Zürich &nbsp; <sup>2</sup> LIDS, Massachusetts Institute of Technology &nbsp; <sup>3</sup> University of Technology Nuremberg<br>
 <sup>\*</sup> Equal contribution &nbsp; <sup>†</sup> Shared senior authorship
 
-**[Project page](https://leggedrobotics.github.io/jetfast/)** | **[Poster](poster/jetfast_poster_A3.pdf)** | Paper and code: coming soon
+**[Project page](https://leggedrobotics.github.io/jetfast/)** | **[Poster](docs/poster/jetfast_poster_A3.pdf)** | Paper and code: coming soon
 
-![JetFast at a glance: from LiDAR returns and images to Gaussians, photorealistic renders, and metric depth. Up to 7 times less time, 9 times less memory, and 13 times lower depth error than the strongest baseline, in real time on a desktop GPU and a Jetson AGX Orin](assets/graphical_abstract.jpg)
+![JetFast at a glance: from LiDAR returns and images to Gaussians, photorealistic renders, and metric depth. Up to 7 times less time, 9 times less memory, and 13 times lower depth error than the strongest baseline, in real time on a desktop GPU and a Jetson AGX Orin](docs/assets/graphical_abstract.jpg)
 
 ## Overview
 
@@ -25,7 +25,7 @@ JetFast was evaluated on 14 sequences, nearly an hour of recordings from six dat
 - **Onboard.** On a Jetson AGX Orin, JetFast processes all 14 sequences without queuing measurements, whereas GS-LIVO falls behind on 10. A lighter profile does the same and leaves a third to half of the GPU free.
 - **Against Gaussian-LIC2** on an RTX 3090, JetFast achieves on-par or better visual quality, the best perceptual similarity (LPIPS) on every sequence, and up to 13-fold lower depth error. It runs in real time, whereas Gaussian-LIC2 needs up to 7 times the data duration, 4.5 to 9 times the memory, and up to 8 times as many Gaussians.
 
-![JetFast compared with Gaussian-LIC2, GS-LIVM, and GS-LIVO on a recording from a wheeled-legged quadruped](assets/teaser.png)
+![JetFast compared with Gaussian-LIC2, GS-LIVM, and GS-LIVO on a recording from a wheeled-legged quadruped](docs/assets/teaser.png)
 
 *A held-out view of the Pallets recording (Odin1 on a Unitree B2-W). Top: renders and their LPIPS. Middle: rendered depth and its L1 error. Bottom: values over the whole recording, for JetFast on an RTX 3090 and onboard a Jetson AGX Orin, and for the baselines on the RTX 3090.*
 
@@ -35,7 +35,7 @@ The project page shows every result, side-by-side renders of all 14 evaluations,
 
 JetFast rasterizes each splat with the Epanechnikov profile K(q) = max(1 − q/6, 0), an alpha cutoff of 0.02, and an alpha clamp of 0.99, where 3DGS uses the Gaussian profile exp(−q/2), a cutoff of 1/255, and a clamp of 0.999.
 A standard 3DGS rasterizer therefore renders a JetFast map only approximately.
-The patch [`patches/gsplat-1.5.3_jetfast_kernel.patch`](patches/gsplat-1.5.3_jetfast_kernel.patch) changes the profile, the cutoff, the clamp, and the footprint extent in [gsplat](https://github.com/nerfstudio-project/gsplat) 1.5.3, after which gsplat renders JetFast maps as JetFast does:
+The patch [`docs/patches/gsplat-1.5.3_jetfast_kernel.patch`](docs/patches/gsplat-1.5.3_jetfast_kernel.patch) changes the profile, the cutoff, the clamp, and the footprint extent in [gsplat](https://github.com/nerfstudio-project/gsplat) 1.5.3, after which gsplat renders JetFast maps as JetFast does:
 
 ```diff
 --- a/gsplat/cuda/include/Common.h
@@ -99,7 +99,7 @@ Apply it to the gsplat 1.5.3 source and rebuild:
 ```bash
 git clone --branch v1.5.3 https://github.com/nerfstudio-project/gsplat.git
 cd gsplat
-git apply /path/to/jetfast/patches/gsplat-1.5.3_jetfast_kernel.patch
+git apply /path/to/jetfast/docs/patches/gsplat-1.5.3_jetfast_kernel.patch
 pip install -e .
 ```
 
@@ -112,22 +112,23 @@ When rendering a JetFast map with the patched gsplat:
 
 ## Code
 
-The code and the in-house Odin1 datasets will be released in this repository.
+The code and the in-house Odin1 datasets will be released in this repository, the code in `code/`.
 
 ## Poster
 
-[![JetFast poster](poster/jetfast_poster_A3_preview.jpg)](poster/jetfast_poster_A3.pdf)
+[![JetFast poster](docs/poster/jetfast_poster_A3_preview.jpg)](docs/poster/jetfast_poster_A3.pdf)
 
-A3 poster: [PDF](poster/jetfast_poster_A3.pdf).
+A3 poster: [PDF](docs/poster/jetfast_poster_A3.pdf).
 
 ## Repository layout
 
 | Path | Content |
 | --- | --- |
-| `webpage/` | Project page, published with GitHub Pages by `.github/workflows/pages.yml` on every push to `main` that changes it |
-| `poster/` | A3 poster (PDF) and its preview |
-| `patches/` | Patch that lets gsplat render JetFast maps |
-| `assets/` | Images of this README |
+| `code/` | JetFast code (coming soon) |
+| `docs/webpage/` | Project page, published with GitHub Pages on every push to `main` that changes it |
+| `docs/poster/` | A3 poster (PDF) and its preview |
+| `docs/patches/` | Patch that lets gsplat render JetFast maps |
+| `docs/assets/` | Images of this README |
 
 ## Citation
 

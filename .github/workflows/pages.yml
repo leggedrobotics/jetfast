@@ -1,10 +1,10 @@
-# Publishes the project page in webpage/ to GitHub Pages (Settings > Pages > Source: GitHub Actions).
+# Publishes the project page in docs/webpage/ to GitHub Pages (Settings > Pages > Source: GitHub Actions).
 name: Deploy webpage
 
 on:
   push:
     branches: [main]
-    paths: ["webpage/**", ".github/workflows/pages.yml"]
+    paths: ["docs/webpage/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
@@ -27,6 +27,6 @@ jobs:
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: webpage
+          path: docs/webpage
       - id: deployment
         uses: actions/deploy-pages@v4
