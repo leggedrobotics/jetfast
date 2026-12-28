@@ -22,7 +22,7 @@ JetFast is a LiDAR–RGB Gaussian splatting framework that incrementally builds 
 
 JetFast was evaluated on 14 sequences, nearly an hour of recordings from six datasets: FAST-LIVO, FAST-LIVO2, R3LIVE, Oxford Spires, GrandTour (ANYmal), and three in-house recordings of an Odin1 sensor on a Unitree B2-W.
 
-- **Onboard.** On a Jetson AGX Orin, JetFast processes all 14 sequences without queuing measurements, whereas GS-LIVO falls behind on 10. A lighter profile does the same and leaves a third to half of the GPU free.
+- **Onboard.** On a Jetson AGX Orin, JetFast runs in real time on all 14 sequences, in the same configuration as on an RTX 3090, whereas GS-LIVO falls behind on 10. A lighter profile does the same and leaves a third to half of the GPU free.
 - **Against Gaussian-LIC2** on an RTX 3090, JetFast achieves on-par or better visual quality, the best perceptual similarity (LPIPS) on every sequence, and up to 13-fold lower depth error. It runs in real time, whereas Gaussian-LIC2 needs up to 7 times the data duration, 4.5 to 9 times the memory, and up to 8 times as many Gaussians.
 
 ![JetFast compared with Gaussian-LIC2, GS-LIVM, and GS-LIVO on a recording from a wheeled-legged quadruped](docs/assets/teaser.png)
